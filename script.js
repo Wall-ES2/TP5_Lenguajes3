@@ -25,10 +25,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         //Nombre y apellido: solo letras y > 3 caracteres
         const regexLetras = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/;
-        if (datos.nombre && (datos.apellido.length <= 3 || !regexLetras.test(datos.apellido))) {
-            errores.push("Apellido invalido (solo letras, min. 4)");
-        }
+        if (datos.nombre.length <= 3 || !regexLetras.test(datos.nombre)){ 
+            errores.push("Nombre inválido (solo letras, mín. 4).");}
+        if (datos.apellido.length <= 3 || !regexLetras.test(datos.apellido)) {
+            errores.push("Apellido inválido (solo letras, mín. 4).")};
 
+            
         //Email UCASAL 
         if (datos.email && !datos.email.endsWith('@ucasal.edu.ar')) {
             errores.push("Debe usar un email institucional @ucasal.edu.ar")
